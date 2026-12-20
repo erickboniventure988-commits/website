@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website Yangu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 30px 16px;
+      box-sizing: border-box;
+      background: #f4f4f4;
+    }
+    h1 { color: #2a6fdb; margin-bottom: 4px; }
+    .hidden { display: none !important; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      width: 100%;
+      max-width: 760px;
+      margin-top: 20px;
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: rgba(24, 172, 115, 0.247);
+      width: 100%;
+      max-width: 360px;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(18, 10, 138, 0.1);
+      box-sizing: border-box;
+    }
+    .grid .card { max-width: none; }
+    .card h2 { margin-top: 0; }
+
+    .dl-link {
+      display: block;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 8px;
+      background: #ffffff;
+      border: 1px solid #d6e4fb;
+      border-radius: 6px;
+      color: #1f58b3;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .dl-link:hover { background: #e6f0ff; }
+    .dl-link small { display: block; color: #666; margin-top: 2px; }
+
+    #maudhui { width: 100%; max-width: 760px; }
+    #karibu { margin: 16px 0 0; font-size: 15px; }
+    .toka {
+      width: auto;
+      margin-top: 10px;
+      padding: 8px 16px;
+      background: #666;
+      font-size: 13px;
+    }
+    .toka:hover { background: #444; }
+
+    label {
+      display: block;
+      text-align: left;
+      margin: 12px 0 4px;
+      font-size: 14px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+    input:focus { outline: none; border-color: #2a6fdb; }
+    button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 11px 20px;
+      background: #2a6fdb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button:hover { background: #1f58b3; }
+    #ujumbe { margin-top: 14px; font-size: 14px; min-height: 20px; }
+    .kosa { color: #d32f2f; }
+    .sawa { color: #2e7d32; }
+  </style>
+</head>
+<body>
+  <h1>Karibu kwenye website yangu</h1>
+  <p id="maelezo">Jisajili ili uone software na games za kupakua</p>
+
+  <!-- Fomu ya kujisajili: inaonekana kwanza -->
+  <div class="card" id="sehemuYaUsajili">
+    <h2>Jisajili</h2>
+    <form id="fomu">
+      <label for="barua">Barua pepe</label>
+      <input type="email" id="barua" placeholder="mfano@gmail.com" required>
+
+      <label for="siri">Nenosiri</label>
+      <input type="password" id="siri" placeholder="Angalau herufi 6" required>
+
+      <label for="siri2">Thibitisha nenosiri</label>
+      <input type="password" id="siri2" placeholder="Rudia nenosiri" required>
+
+      <button type="submit">Jisajili</button>
+    </form>
+    <div id="ujumbe"></div>
+  </div>
+
+  <!-- Software na Games: zinaonekana baada ya kujisajili tu -->
+  <div id="maudhui" class="hidden">
+    <p id="karibu"></p>
+    <button class="toka" id="kitufeToka" type="button">Toka</button>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Software</h2>
+        <a class="dl-link" href="https://code.visualstudio.com/download" target="_blank" rel="noopener">VS Code <small>Kuandika kodi (bure)</small></a>
+        <a class="dl-link" href="https://www.labcenter.com/downloads/" target="_blank" rel="noopener">Proteus <small>Uigaji wa saketi (toleo la majaribio, rasmi)</small></a>
+        <a class="dl-link" href="https://www.mathworks.com/downloads/" target="_blank" rel="noopener">MATLAB <small>Tovuti rasmi ya MathWorks (inahitaji leseni)</small></a>
+        <a class="dl-link" href="https://octave.org/download" target="_blank" rel="noopener">GNU Octave <small>Mbadala bure wa MATLAB</small></a>
+        <a class="dl-link" href="https://www.arduino.cc/en/software" target="_blank" rel="noopener">Arduino IDE <small>Kuprogramu Arduino (bure)</small></a>
+        <a class="dl-link" href="https://www.kicad.org/download/" target="_blank" rel="noopener">KiCad <small>Kubuni PCB na saketi (bure)</small></a>
+      </div>
+
+      <div class="card">
+        <h2>Games</h2>
+        <a class="dl-link" href="https://itch.io/games/free" target="_blank" rel="noopener">itch.io <small>Maelfu ya games za bure</small></a>
+        <a class="dl-link" href="https://store.epicgames.com/en-US/free-games" target="_blank" rel="noopener">Epic Games <small>Games za bure kila wiki</small></a>
+        <a class="dl-link" href="https://store.steampowered.com/genre/Free%20to%20Play/" target="_blank" rel="noopener">Steam Free to Play <small>Games za bure kwenye Steam</small></a>
+        <a class="dl-link" href="https://supertuxkart.net/Download" target="_blank" rel="noopener">SuperTuxKart <small>Mbio za magari (open source)</small></a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fomu = document.getElementById('fomu');
+    const ujumbe = document.getElementById('ujumbe');
+    const sehemuYaUsajili = document.getElementById('sehemuYaUsajili');
+    const maudhui = document.getElementById('maudhui');
+    const maelezo = document.getElementById('maelezo');
+    const karibu = document.getElementById('karibu');
+
+    function onyeshaMaudhui(barua) {
+      sehemuYaUsajili.classList.add('hidden');
+      maudhui.classList.remove('hidden');
+      maelezo.textContent = 'Software na games za kupakua';
+      karibu.textContent = 'Karibu, ' + barua;
+    }
+
+    function ficha() {
+      maudhui.classList.add('hidden');
+      sehemuYaUsajili.classList.remove('hidden');
+      maelezo.textContent = 'Jisajili ili uone software na games za kupakua';
+    }
+
+    // Kama mtu alishajisajili kwenye kifaa hiki, mwonyeshe moja kwa moja
+    try {
+      const aliyehifadhiwa = localStorage.getItem('mtumiaji');
+      if (aliyehifadhiwa) onyeshaMaudhui(aliyehifadhiwa);
+    } catch (err) {}
+
+    fomu.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const barua = document.getElementById('barua').value.trim();
+      const siri = document.getElementById('siri').value;
+      const siri2 = document.getElementById('siri2').value;
+
+      if (siri.length < 6) {
+        ujumbe.className = 'kosa';
+        ujumbe.textContent = 'Nenosiri liwe na angalau herufi 6.';
+        return;
+      }
+      if (siri !== siri2) {
+        ujumbe.className = 'kosa';
+        ujumbe.textContent = 'Manenosiri hayafanani.';
+        return;
+      }
+
+      try { localStorage.setItem('mtumiaji', barua); } catch (err) {}
+      fomu.reset();
+      ujumbe.textContent = '';
+      onyeshaMaudhui(barua);
+    });
+
+    document.getElementById('kitufeToka').addEventListener('click', function () {
+      try { localStorage.removeItem('mtumiaji'); } catch (err) {}
+      ficha();
+    });
+  </script>
+</body>
+</html>
